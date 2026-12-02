@@ -1,0 +1,12 @@
+COMO RODAR (precisa de Node.js 22.13 ou superior; não há nada para instalar)
+1) node server.js     (ou: npm start)
+2) Abra http://localhost:3000   (não abra os .html direto no navegador)
+
+O banco SQLite é criado sozinho em banco-de-dados/banco.sqlite na primeira execução.
+
+FLUXO: formulário -> JSON -> POST /api/... -> servidor valida -> grava no banco
+  Criar evento ........ POST /api/eventos      -> tabela eventos
+  Criar conta ......... POST /api/usuarios     -> tabela usuarios (senha com hash)
+  Login ............... POST /api/login        -> confere em usuarios
+  Solicitar show ...... POST /api/solicitacoes -> tabela solicitacoes
+  Listar eventos ...... GET  /api/eventos

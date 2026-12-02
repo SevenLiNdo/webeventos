@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Criar Evento - Web Eventos</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     CABEÇALHO
+========================= -->
+
+<header>
+
+    <div class="logo">
+        Web<span>Eventos</span>
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Início
+        </a>
+
+        <a href="eventos.html">
+            Eventos
+        </a>
+
+        <a href="artistas.html">
+            Artistas
+        </a>
+
+        <a href="cadastro-evento.html"
+           class="active">
+
+            Criar evento
+
+        </a>
+
+    </nav>
+
+
+    <button
+        class="btn-login"
+        id="btnLogin">
+
+        Entrar
+
+    </button>
+
+</header>
+
+
+
+<!-- =========================
+     CONTEÚDO
+========================= -->
+
+<main>
+
+
+<section class="form-section">
+
+
+    <div class="page-header">
+
+        <p class="subtitle">
+            ORGANIZE SEU EVENTO
+        </p>
+
+
+        <h1>
+            Crie um novo evento
+        </h1>
+
+
+        <p>
+            Informe os detalhes para começar
+            a organizar sua atração.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         FORMULÁRIO
+    ========================= -->
+
+    <form id="eventForm">
+
+
+        <div class="form-grid">
+
+
+            <!-- NOME -->
+
+            <div class="input-group full">
+
+                <label for="eventName">
+                    Nome do evento
+                </label>
+
+
+                <input
+                    type="text"
+                    id="eventName"
+                    placeholder="Ex.: Festa de aniversário"
+                    required>
+
+            </div>
+
+
+
+            <!-- DATA -->
+
+            <div class="input-group">
+
+                <label for="eventDate">
+                    Data
+                </label>
+
+
+                <input
+                    type="date"
+                    id="eventDate"
+                    required>
+
+            </div>
+
+
+
+            <!-- HORÁRIO -->
+
+            <div class="input-group">
+
+                <label for="eventTime">
+                    Horário
+                </label>
+
+
+                <input
+                    type="time"
+                    id="eventTime"
+                    required>
+
+            </div>
+
+
+
+            <!-- TIPO -->
+
+            <div class="input-group">
+
+                <label for="eventType">
+                    Tipo de evento
+                </label>
+
+
+                <select
+                    id="eventType"
+                    required>
+
+                    <option value="">
+                        Selecione
+                    </option>
+
+                    <option value="Casamento">
+                        Casamento
+                    </option>
+
+                    <option value="Aniversário">
+                        Aniversário
+                    </option>
+
+                    <option value="Evento corporativo">
+                        Evento corporativo
+                    </option>
+
+                    <option value="Festival">
+                        Festival
+                    </option>
+
+                    <option value="Festa">
+                        Festa
+                    </option>
+
+                    <option value="Outro">
+                        Outro
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ORÇAMENTO -->
+
+            <div class="input-group">
+
+                <label for="eventBudget">
+                    Orçamento
+                </label>
+
+
+                <input
+                    type="number"
+                    id="eventBudget"
+                    placeholder="Ex.: 1500"
+                    min="0"
+                    required>
+
+            </div>
+
+
+
+            <!-- LOCAL -->
+
+            <div class="input-group full">
+
+                <label for="eventLocation">
+                    Local do evento
+                </label>
+
+
+                <input
+                    type="text"
+                    id="eventLocation"
+                    placeholder="Digite o endereço"
+                    required>
+
+            </div>
+
+
+
+            <!-- DESCRIÇÃO -->
+
+            <div class="input-group full">
+
+                <label for="eventDescription">
+                    Descrição
+                </label>
+
+
+                <textarea
+                    id="eventDescription"
+                    rows="5"
+                    placeholder="Conte um pouco sobre seu evento..."
+                    required></textarea>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BOTÃO -->
+
+        <button
+            type="submit"
+            class="btn-primary form-button">
+
+            📅 Criar evento
+
+        </button>
+
+
+        <!-- MENSAGEM -->
+
+        <p
+            id="eventMessage"
+            class="event-message">
+        </p>
+
+
+    </form>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     RODAPÉ
+========================= -->
+
+<footer>
+
+    <div class="logo">
+        Web<span>Eventos</span>
+    </div>
+
+
+    <p>
+        Conectando artistas e eventos.
+    </p>
+
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =================================
+   FORMULÁRIO
+================================= */
+
+
+const eventForm =
+    document.getElementById("eventForm");
+
+
+const eventMessage =
+    document.getElementById("eventMessage");
+
+
+
+eventForm.addEventListener(
+    "submit",
+    function(event) {
+
+
+        /* Impede a página de recarregar */
+
+        event.preventDefault();
+
+
+
+        /* =========================
+           PEGAR DADOS
+        ========================= */
+
+
+        const name =
+            document.getElementById(
+                "eventName"
+            ).value.trim();
+
+
+        const date =
+            document.getElementById(
+                "eventDate"
+            ).value;
+
+
+        const time =
+            document.getElementById(
+                "eventTime"
+            ).value;
+
+
+        const type =
+            document.getElementById(
+                "eventType"
+            ).value;
+
+
+        const budget =
+            document.getElementById(
+                "eventBudget"
+            ).value;
+
+
+        const location =
+            document.getElementById(
+                "eventLocation"
+            ).value.trim();
+
+
+        const description =
+            document.getElementById(
+                "eventDescription"
+            ).value.trim();
+
+
+
+        /* =========================
+           VALIDAÇÃO
+        ========================= */
+
+
+        if (
+            !name ||
+            !date ||
+            !time ||
+            !type ||
+            !budget ||
+            !location ||
+            !description
+        ) {
+
+
+            eventMessage.style.color =
+                "#dc2626";
+
+
+            eventMessage.textContent =
+                "❌ Preencha todos os campos.";
+
+
+            return;
+
+        }
+
+
+
+        /* =========================
+           CRIAR OBJETO
+        ========================= */
+
+
+        const newEvent = {
+
+            name: name,
+
+            date: date,
+
+            time: time,
+
+            type: type,
+
+            budget: budget,
+
+            location: location,
+
+            description: description
+
+        };
+
+
+
+        /* =========================
+           ENVIAR JSON PARA O SERVIDOR
+           (o servidor grava no banco)
+        ========================= */
+
+        window.WebEventosAPI("POST", "/api/eventos", newEvent)
+            .then(function() {
+
+                eventMessage.style.color = "#16a34a";
+                eventMessage.textContent = "✅ Evento criado com sucesso!";
+
+                eventForm.reset();
+
+                setTimeout(function() {
+                    window.location.href = "eventos.html";
+                }, 1500);
+
+            })
+            .catch(function(err) {
+
+                eventMessage.style.color = "#dc2626";
+                eventMessage.textContent = "❌ " + err.message;
+
+            });
+
+
+    }
+);
+
+
+
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
